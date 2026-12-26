@@ -18,7 +18,7 @@
 					"source": {
 						"type": "AzureSqlSource",
 						"sqlReaderQuery": {
-							"value": "select table_id from ctrl.table_config where is_active=1 and source_system='@(pipeline().parameters.source_system)'",
+							"value": "select table_id from ctrl.table_config where is_active=1 and source_system='neon_postgres'",
 							"type": "Expression"
 						},
 						"queryTimeout": "02:00:00",
@@ -34,7 +34,14 @@
 			{
 				"name": "Ingest All Tables",
 				"type": "ForEach",
-				"dependsOn": [],
+				"dependsOn": [
+					{
+						"activity": "Read Source Tables list",
+						"dependencyConditions": [
+							"Failed"
+						]
+					}
+				],
 				"userProperties": [],
 				"typeProperties": {
 					"items": {
