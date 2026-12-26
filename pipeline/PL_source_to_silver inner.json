@@ -34,8 +34,6 @@
 			{
 				"name": "Copy data1",
 				"type": "Copy",
-				"state": "Inactive",
-				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
 						"activity": "Read Table details",
@@ -97,7 +95,11 @@
 						"referenceName": "DS_ADLS_Parquet1",
 						"type": "DatasetReference",
 						"parameters": {
-							"container": "landing"
+							"container": "landing",
+							"folder": {
+								"value": "@concat(\n    activity('Read Table details').output.firstRow.source_system,\n    '/',\n    activity('Read Table details').output.firstRow.source_table_name,\n    '/',\n    variables('start_time')\n)",
+								"type": "Expression"
+							}
 						}
 					}
 				]
