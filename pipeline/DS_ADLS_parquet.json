@@ -38,7 +38,7 @@
 					{
 						"activity": "Read Source Tables list",
 						"dependencyConditions": [
-							"Failed"
+							"Succeeded"
 						]
 					}
 				],
