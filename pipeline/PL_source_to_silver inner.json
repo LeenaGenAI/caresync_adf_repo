@@ -32,7 +32,7 @@
 				}
 			},
 			{
-				"name": "Copy data1",
+				"name": "Source to landing ingestion",
 				"type": "Copy",
 				"dependsOn": [
 					{
@@ -50,7 +50,7 @@
 				],
 				"policy": {
 					"timeout": "0.12:00:00",
-					"retry": 0,
+					"retry": 2,
 					"retryIntervalInSeconds": 30,
 					"secureOutput": false,
 					"secureInput": false
@@ -97,7 +97,7 @@
 						"parameters": {
 							"container": "landing",
 							"folder": {
-								"value": "@concat(\n    activity('Read Table details').output.firstRow.source_system,\n    '/',\n    activity('Read Table details').output.firstRow.source_table_name,\n    '/',\n    variables('start_time')\n)",
+								"value": "@concat(\n    activity('Read Table details').output.value[0].source_system,\n    '/',\n    activity('Read Table details').output.value[0].source_table_name,\n    '/',\n    variables('start_time')\n)",
 								"type": "Expression"
 							}
 						}
