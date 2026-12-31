@@ -108,7 +108,7 @@
 							}
 						},
 						{
-							"name": "Insert InProgress status to Audit table in AzureSQL_copy1",
+							"name": "Insert InProgress status to Audit table in AzureSQ",
 							"type": "Script",
 							"dependsOn": [
 								{
